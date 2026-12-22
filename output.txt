@@ -1,0 +1,121 @@
+
+==============================================================================
+SAMPLE  (Table 4.1 - response accounting)
+==============================================================================
+  Cases in the analytic dataset          n = 87
+  Reported using GenAI at work (IsUser)  n = 82  (94.3%)
+
+==============================================================================
+ADOPTION PROFILE  (Table 4.2 / Section 4.3)
+==============================================================================
+  Using GenAI at least a few times a week   65.5%
+  Using GenAI daily or almost daily         14.9%
+  Employer has provided training (Training) 60.9%
+  Mean number of activities (ActivityCount) 3.51  (SD 1.97)
+
+==============================================================================
+RELIABILITY  (Table 4.3)
+==============================================================================
+  Scale                                   k   alpha   corrected item-total
+  Self-reported productivity (E8-E15)     8   0.867   0.435 to 0.738   (n=82)
+  AI knowledge (F20-F24)                  5   0.758   0.458 to 0.629   (n=85)
+  Trust in AI (G28, G29, G32a, G32b)      4   0.758   0.510 to 0.662   (n=85)
+  GenAI benefit (E16-E19)                 4   0.809   0.583 to 0.673   (n=80)
+  GenAI adoption (D5, D6)                 2      --   r = 0.822, Spearman-Brown = 0.902
+    (alpha is not reported for a two-item scale; Spearman-Brown is used)
+
+==============================================================================
+DESCRIPTIVE STATISTICS  (Table 4.4)
+==============================================================================
+  Variable            n    Mean      SD   Min   Max
+  Adoption           87   3.971   0.978  1.00  5.00
+  AIKnowledge        87   3.945   0.534  2.80  5.00
+  Training           87   0.609   0.491  0.00  1.00
+  Trust              87   3.764   0.538  2.00  5.00
+  Productivity       87   4.251   0.437  3.00  5.00
+  Prod_Efficiency    87   4.328   0.487  3.00  5.00
+  Prod_Quality       85   4.153   0.535  2.50  5.00
+  Prod_Completion    85   4.294   0.542  2.00  5.00
+  Prod_Overall       86   4.233   0.578  2.00  5.00
+
+==============================================================================
+CORRELATIONS WITH SELF-REPORTED PRODUCTIVITY  (Table 4.5)
+==============================================================================
+  Predictor              r         p   sig
+  Adoption           0.374    0.0004   ***
+  AIKnowledge        0.568    0.0000   ***
+  Training           0.152    0.1591   ns
+  Trust              0.326    0.0020   **
+
+  Adoption against each productivity dimension (Objective 2):
+  Prod_Efficiency    0.337    0.0014   **
+  Prod_Quality       0.290    0.0071   **
+  Prod_Completion    0.267    0.0134   *
+  Prod_Overall       0.333    0.0017   **
+
+==============================================================================
+MULTIPLE LINEAR REGRESSION  (Table 4.6 - tests H1 to H4)
+==============================================================================
+  N = 87
+  R-squared         0.363
+  Adjusted R-sq     0.332
+  F(4, 82) = 11.68,  p = 0.000000
+
+  Predictor            B    beta |      SE        p sig |  SE(HC3)   p(HC3) sig
+  --------------------------------------------------------------------------
+  (Constant)       2.117      -- |   0.344   0.0000     |    0.492   0.0000    
+  Adoption         0.072   0.161 |   0.045   0.1092  ns |    0.075   0.3406  ns
+  AIKnowledge      0.419   0.512 |   0.087   0.0000 *** |    0.123   0.0010  **
+  Training        -0.085  -0.095 |   0.086   0.3266  ns |    0.101   0.4062  ns
+  Trust            0.066   0.081 |   0.081   0.4207  ns |    0.116   0.5729  ns
+
+  95% confidence intervals (HC3):
+    Adoption       [-0.077,  0.222]
+    AIKnowledge    [ 0.174,  0.663]
+    Training       [-0.286,  0.117]
+    Trust          [-0.166,  0.297]
+
+  HC3 = heteroscedasticity-consistent standard errors, reported because
+  the Breusch-Pagan test below is significant. This is the remedy stated
+  in advance in Appendix C.
+
+==============================================================================
+REGRESSION ASSUMPTIONS  (Section 4.5)
+==============================================================================
+  Multicollinearity:
+    Adoption         VIF = 1.275   tolerance = 0.785
+    AIKnowledge      VIF = 1.447   tolerance = 0.691
+    Training         VIF = 1.191   tolerance = 0.840
+    Trust            VIF = 1.290   tolerance = 0.775
+
+  Independence   Durbin-Watson = 1.833
+  Homoscedasticity
+    Breusch-Pagan (original)    LM = 20.129, p = 0.0005
+    Breusch-Pagan (studentised) LM = 13.488, p = 0.0091
+    Both are significant: residual variance is NOT constant.
+    Residual SD by quartile of predicted productivity:
+      Q1  SD = 0.519  (n = 22)
+      Q2  SD = 0.319  (n = 22)
+      Q3  SD = 0.255  (n = 21)
+      Q4  SD = 0.229  (n = 22)
+    Remedy applied: HC3 standard errors reported in the table above.
+  Residual normality  Shapiro-Wilk W = 0.939, p = 0.00046
+  Standardised residuals beyond +/-3.29: 0
+
+==============================================================================
+USERS VERSUS NON-USERS  (Table 4.7)
+==============================================================================
+  Users      n =  82   M = 4.256   SD = 0.428
+  Non-users  n =   5   M = 4.175   SD = 0.622
+  Welch t = 0.286,  p = 0.788,  Cohen's d = 0.184
+
+==============================================================================
+ORGANISATIONAL SUPPORT  (Section 4.2)
+==============================================================================
+  Items H33 to H37 present in the dataset: none
+  The organisational support items returned no data and could not be
+  scored; H5 was therefore untestable. See Section 4.2.
+
+==============================================================================
+End of analysis.
+==============================================================================
