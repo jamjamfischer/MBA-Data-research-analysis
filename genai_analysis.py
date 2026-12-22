@@ -8,6 +8,8 @@ Author: Jamie Fischer  |  Student ID: ONL8292510A04  |  Module: BUAM05
 Requires: python 3.9+, pandas, numpy, scipy
     pip install pandas numpy scipy
 
+Run under Python 3.13 with pandas 3.1.2, numpy 2.5.5 and scipy 1.18.1.
+
 Run:
     python genai_analysis.py GenAI_analysis_ready.csv
 
@@ -22,6 +24,11 @@ from scipy import stats
 # ---------------------------------------------------------------- data ----
 CSV = sys.argv[1] if len(sys.argv) > 1 else "GenAI_analysis_ready.csv"
 df = pd.read_csv(CSV)
+
+import platform
+print(f"Python {platform.python_version()}  |  pandas {pd.__version__}"
+      f"  |  numpy {np.__version__}  |  scipy {__import__('scipy').__version__}")
+print(f"Data file: {CSV}")
 
 PRED = ["Adoption", "AIKnowledge", "Training", "Trust"]   # four predictors
 DV = "Productivity"                                        # outcome
@@ -54,6 +61,18 @@ print(f"  Using GenAI daily or almost daily         "
 print(f"  Employer has provided training (Training) {100 * df['Training'].mean():.1f}%")
 print(f"  Mean number of activities (ActivityCount) {df['ActivityCount'].mean():.2f}"
       f"  (SD {df['ActivityCount'].std(ddof=1):.2f})")
+
+for col, label in [("ToolAccess", "Access to a GenAI tool for work"),
+                   ("TrainingType", "Training received")]:
+    if col in df.columns:
+        print(f"\n  {label}:")
+        for v, c in df[col].value_counts().sort_index().items():
+            print(f"    {str(v)[:52]:54s} {c:3d}  ({100 * c / len(df):4.1f}%)")
+
+ben = df["GenAIBenefit"].dropna()
+print(f"\n  Perceived GenAI benefit (E16-E19, users only)")
+print(f"    n = {len(ben)}   M = {ben.mean():.3f}   SD = {ben.std(ddof=1):.3f}"
+      f"   range {ben.min():.2f} to {ben.max():.2f}")
 
 # --------------------------------------------------- reliability 4.3 -----
 def cronbach(sub):
