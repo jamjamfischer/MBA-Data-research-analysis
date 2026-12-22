@@ -1,3 +1,5 @@
+Python 3.13.0  |  pandas 3.1.2  |  numpy 2.5.5  |  scipy 1.18.1
+Data file: GenAI_analysis_ready.csv
 
 ==============================================================================
 SAMPLE  (Table 4.1 - response accounting)
@@ -12,6 +14,19 @@ ADOPTION PROFILE  (Table 4.2 / Section 4.3)
   Using GenAI daily or almost daily         14.9%
   Employer has provided training (Training) 60.9%
   Mean number of activities (ActivityCount) 3.51  (SD 1.97)
+
+  Access to a GenAI tool for work:
+    No, and I do not use any GenAI tool for work             6  ( 6.9%)
+    No, but I use a publicly available tool for work        31  (35.6%)
+    Yes, a bank-provided or bank-approved tool              50  (57.5%)
+
+  Training received:
+    No                                                      34  (39.1%)
+    Yes, informal guidance only                             14  (16.1%)
+    Yes, structured training                                39  (44.8%)
+
+  Perceived GenAI benefit (E16-E19, users only)
+    n = 80   M = 4.384   SD = 0.474   range 3.00 to 5.00
 
 ==============================================================================
 RELIABILITY  (Table 4.3)
